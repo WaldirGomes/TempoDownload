@@ -1,0 +1,54 @@
+<html>
+<head>
+<script>
+function calculo(myform)
+{
+        var kbits = 0
+        var bytes = 0
+        var trans = 0
+
+        bytes = myform.arquivo.value * ((myform.bytes.options[0].selected == true) + ((myform.bytes.options[1].selected == true)*1024) + ((myform.bytes.options[2].selected == true) * 1048576) + ((myform.bytes.options[3].selected == true) * 1073741824)  + ((myform.bytes.options[4].selected == true) * 1099511627776))
+        kbits = myform.velocidade.value * 128
+		trans = kbits / ( (myform.bits.options[0].selected == true) + ( (myform.bits.options[1].selected == true) / 1024))
+        myform.resposta.value =  getmin(Math.round(bytes/trans)) 
+        myform.resposta1.value = getmin(Math.round((bytes*1.35)/trans))
+}
+
+function getmin(sec)
+{
+        var hora = 0
+        var minuto = 0
+        var segundo = 0
+        var tempo = " "
+        if(sec<1) return ("Menos de 1 segundo")
+                hora = Math.floor (sec/3600)
+                minuto =  Math.floor ((sec - (hora * 3600))/60)
+                segundo = Math.floor (sec - ((hora*3600) + (minuto * 60)))
+                if(sec > 2592000) return ("Mais de 1 mês")                      
+                else if(sec>=3600) tempo = hora + "h " + minuto + "m " + segundo + "s"
+                else if(sec<3600&sec>=60) tempo = minuto + "m " + segundo+ "s"
+                else tempo = segundo + "s"
+        return(tempo)
+}
+</script> 
+</head>
+<body>
+<form>
+Tamanho do Arquivo</p>
+<input type="text" name="arquivo" onChange="calculo(this.form)" size="5">
+<select name="bytes" onChange="calculo(this.form)" size="1"> <option>Byte</option>	
+															 <option>Kilobyte</option>
+															 <option>Megabyte</option>
+															 <option selected>Gigabyte</option>
+															 <option>Terabyte</option>
+</select></p>
+Velocidade da Internet</p>
+<input type="text" name="velocidade" onChange="calculo(this.form)" size="5">
+<select name="bits" onChange="calculo(this.form)" size="1"> <option>Kilobit</option>
+															<option selected>Megabit</option>
+</select></p>
+Tempo de Download</p>
+<input type="text" name="resposta" size="14">
+</form>
+</body>
+</html>
