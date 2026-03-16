@@ -1,3 +1,3 @@
 # TempoDownload
 
-https://waldirgomes.github.io/TempoDownload/
+https://waldirgomes.github.io/tempodownload/
